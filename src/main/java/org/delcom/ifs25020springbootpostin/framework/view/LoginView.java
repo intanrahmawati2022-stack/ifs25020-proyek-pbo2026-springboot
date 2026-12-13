@@ -5,6 +5,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.progressbar.ProgressBar;
@@ -20,7 +21,7 @@ import org.delcom.ifs25020springbootpostin.usecase.AuthUseCase;
 
 @Route("login")
 @PageTitle("PostIn - Masuk")
-public class LoginView extends Div {
+public class LoginView extends Main {
 
     private final AuthUseCase authUseCase;
     private final TextField username = new TextField("Username");

@@ -6,7 +6,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -57,7 +57,7 @@ public class UsersView extends Div {
         grid.setItems(authUseCase.daftarPengguna());
         grid.setAllRowsVisible(true);
 
-        Div kartu = new Div(new H2("Daftar pengguna"), grid);
+        Div kartu = new Div(new H1("Daftar pengguna"), grid);
         kartu.addClassName("ck-card");
         add(kartu);
     }

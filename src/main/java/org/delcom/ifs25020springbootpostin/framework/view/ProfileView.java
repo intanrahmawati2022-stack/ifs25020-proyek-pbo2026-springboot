@@ -5,7 +5,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -78,7 +78,7 @@ public class ProfileView extends Div {
         Div form = new Div(nama, passwordBaru, new Span("Foto profil (maks 2 MB)"), areaFoto,
                 unggah, infoUnggah, simpan);
         form.addClassName("ck-form");
-        Div kartu = new Div(new H2("Profil"), form);
+        Div kartu = new Div(new H1("Profil"), form);
         kartu.addClassName("ck-card");
         kartu.addClassName("ck-narrow");
         add(kartu);

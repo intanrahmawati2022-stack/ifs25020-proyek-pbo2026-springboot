@@ -49,7 +49,7 @@ body {
   background: var(--ck-card); border: 1px solid var(--ck-line); border-radius: var(--ck-radius);
   padding: 20px; box-sizing: border-box;
 }
-.ck-card h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.ck-card h1, .ck-card h2 { margin: 0 0 4px; font-size: 1.25rem; }
 .ck-sub { margin: 0 0 14px; color: var(--ck-muted); font-size: .92rem; }
 .ck-side > * + * { margin-top: 20px; }
 .ck-form > * + * { margin-top: 10px; }
@@ -168,3 +168,7 @@ body {
 .ck-zoom-wrap { max-width: min(80vw, 720px); max-height: 70vh; overflow: auto; text-align: center; }
 .ck-zoom-img { max-width: 100%; transition: transform .2s ease; transform-origin: center; cursor: zoom-in; }
 .ck-preview > * + * { margin-top: 12px; }
+
+/* Aksesibilitas: tautan dalam teks wajib bergaris bawah; indikator koneksi bawaan Vaadin disembunyikan. */
+.ck-auth-card p a { text-decoration: underline; }
+vaadin-connection-indicator { display: none !important; }

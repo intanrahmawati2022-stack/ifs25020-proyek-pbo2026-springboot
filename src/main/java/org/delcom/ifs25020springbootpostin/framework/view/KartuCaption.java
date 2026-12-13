@@ -10,6 +10,9 @@ import org.delcom.ifs25020springbootpostin.domain.entity.CatatanKualitas;
 /** Menggambar satu caption sebagai pratinjau postingan LinkedIn lengkap dengan skor dan catatan. */
 final class KartuCaption {
 
+    private static final String DISPLAY = "display";
+    private static final String NONE = "none";
+
     private KartuCaption() {
     }
 
@@ -48,25 +51,25 @@ final class KartuCaption {
         isi.addClassName("ck-post-body");
         isi.add(new Span(c.bagianTerlihat()));
         if (c.isTerpotong()) {
-            Span lihat = new Span("\u2026lihat selengkapnya");
+            Span lihat = new Span("…lihat selengkapnya");
             lihat.addClassName("ck-fold");
             lihat.getStyle().set("cursor", "pointer");
             Span sisa = new Span(c.bagianTersembunyi());
             sisa.addClassName("ck-rest");
-            sisa.getStyle().set("display", "none");
+            sisa.getStyle().set(DISPLAY, NONE);
             Span kurang = new Span(" lihat lebih sedikit");
             kurang.addClassName("ck-fold");
             kurang.getStyle().set("cursor", "pointer");
-            kurang.getStyle().set("display", "none");
+            kurang.getStyle().set(DISPLAY, NONE);
             lihat.addClickListener(e -> {
-                lihat.getStyle().set("display", "none");
-                sisa.getStyle().remove("display");
-                kurang.getStyle().remove("display");
+                lihat.getStyle().set(DISPLAY, NONE);
+                sisa.getStyle().remove(DISPLAY);
+                kurang.getStyle().remove(DISPLAY);
             });
             kurang.addClickListener(e -> {
-                kurang.getStyle().set("display", "none");
-                sisa.getStyle().set("display", "none");
-                lihat.getStyle().remove("display");
+                kurang.getStyle().set(DISPLAY, NONE);
+                sisa.getStyle().set(DISPLAY, NONE);
+                lihat.getStyle().remove(DISPLAY);
             });
             isi.add(lihat, sisa, kurang);
         }

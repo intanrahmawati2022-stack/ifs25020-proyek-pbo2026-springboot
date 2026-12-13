@@ -4,6 +4,10 @@ import com.vaadin.flow.component.AttachEvent;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Header;
+import com.vaadin.flow.component.html.Main;
+import com.vaadin.flow.component.html.Nav;
+import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.router.RouterLayout;
@@ -16,10 +20,25 @@ import org.delcom.ifs25020springbootpostin.usecase.AuthUseCase;
 public class MainLayout extends Div implements RouterLayout {
 
     private final AuthUseCase authUseCase;
+    private final Main konten = new Main();
     private boolean dibangun;
 
     public MainLayout(AuthUseCase authUseCase) {
         this.authUseCase = authUseCase;
+        add(konten);
+    }
+
+    @Override
+    public void showRouterLayoutContent(HasElement content) {
+        konten.getElement().removeAllChildren();
+        if (content != null) {
+            konten.getElement().appendChild(content.getElement());
+        }
+    }
+
+    @Override
+    public void removeRouterLayoutContent(HasElement oldContent) {
+        konten.getElement().removeAllChildren();
     }
 
     @Override
@@ -34,7 +53,7 @@ public class MainLayout extends Div implements RouterLayout {
 
         User user = authUseCase.getById(AuthSession.userId());
 
-        Div menu = new Div(new RouterLink("Dashboard", HomeView.class),
+        Nav menu = new Nav(new RouterLink("Dashboard", HomeView.class),
                 new RouterLink("Profil", ProfileView.class));
         if (AuthSession.isAdmin()) {
             menu.add(new RouterLink("Pengguna", UsersView.class),
@@ -57,7 +76,7 @@ public class MainLayout extends Div implements RouterLayout {
 
         Span merek = new Span("✍️ PostIn");
         merek.addClassName("ck-brand");
-        Div bar = new Div(merek, menu, kanan);
+        Header bar = new Header(merek, menu, kanan);
         bar.addClassName("ck-nav");
         addComponentAsFirst(bar);
     }

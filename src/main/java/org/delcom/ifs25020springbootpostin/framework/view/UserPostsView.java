@@ -2,7 +2,7 @@ package org.delcom.ifs25020springbootpostin.framework.view;
 
 import com.vaadin.flow.component.AttachEvent;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Paragraph;
@@ -77,7 +77,7 @@ public class UserPostsView extends Div implements BeforeEnterObserver {
 
         Paragraph info = new Paragraph("Tampilan baca-saja. Admin tidak bisa mengubah data pengguna lain.");
         info.addClassName("ck-sub");
-        Div kartu = new Div(new H2("Postingan pengguna"), info, pilihPengguna);
+        Div kartu = new Div(new H1("Postingan pengguna"), info, pilihPengguna);
         kartu.addClassName("ck-card");
         add(kartu, isi);
     }
