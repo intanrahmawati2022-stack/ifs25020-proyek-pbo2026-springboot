@@ -1,30 +1,13 @@
 package org.delcom.ifs25020springbootpostin.framework.view;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
-import com.vaadin.flow.dom.Element;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 
 /** Alat kecil yang dipakai banyak view: CSS, notifikasi, dan ID elemen untuk pengujian. */
 final class Tampilan {
 
     private Tampilan() {
-    }
-
-    /** Menempelkan postin.css ke elemen. Kalau gagal dibaca, aplikasi tetap jalan dengan gaya bawaan. */
-    static void pasangCss(HasElement pemilik) {
-        try (InputStream in = Tampilan.class.getResourceAsStream("/postin.css")) {
-            if (in != null) {
-                String css = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-                pemilik.getElement().appendChild(new Element("style").setText(css));
-            }
-        } catch (IOException e) {
-            // abaikan: tampilan bawaan Vaadin sudah cukup
-        }
     }
 
     static void sukses(String pesan) {

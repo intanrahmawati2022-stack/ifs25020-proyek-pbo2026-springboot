@@ -41,7 +41,6 @@ public class RegisterView extends Main {
             return;
         }
         dibangun = true;
-        Tampilan.pasangCss(this);
         addClassName("ck-auth-page");
 
         username.setWidthFull();

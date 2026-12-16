@@ -48,7 +48,6 @@ public class MainLayout extends Div implements RouterLayout {
             return;
         }
         dibangun = true;
-        Tampilan.pasangCss(this);
         addClassName("ck-shell");
 
         User user = authUseCase.getById(AuthSession.userId());

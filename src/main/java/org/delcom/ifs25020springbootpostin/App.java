@@ -11,6 +11,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 @Meta(name = "description", content = "PostIn: generator caption LinkedIn untuk mahasiswa dengan bantuan AI, lengkap dengan hashtag dan skor kualitas.")
 @StyleSheet(Lumo.STYLESHEET)
+@StyleSheet("postin.css")
 public class App implements AppShellConfigurator {
 
     /** Ikon tab browser; file-nya dilayani statis dari /icons/** (publik). */
